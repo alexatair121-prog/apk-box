@@ -8,7 +8,7 @@
 <title>APK Box</title>
 <!-- Google AdSense: site verification + ad loader (Publisher ca-pub-7519327570664715) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7519327570664715" crossorigin="anonymous"></script>
-<style>.adsense-banner{margin:10px auto 0;max-width:1100px;padding:0 14px;min-height:60px;text-align:center}</style>
+<style>.adsense-banner{margin:10px auto 0;max-width:1100px;padding:0 14px;min-height:0;text-align:center}ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b4bff'/%3E%3Cpath d='M32 12l4.6 15.4L52 32l-15.4 4.6L32 52l-4.6-15.4L12 32l15.4-4.6z' fill='white'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
@@ -509,8 +509,7 @@ html[data-theme="dark"] .warn-pill{color:#ffc861}
        style="display:block"
        data-ad-client="ca-pub-7519327570664715"
        data-ad-slot="5639829049"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
+       data-ad-format="horizontal"
   <script>
        (adsbygoogle = window.adsbygoogle || []).push({});
   </script>
@@ -2069,12 +2068,34 @@ if(document.readyState !== 'loading'){ init(); }
        style="display:block"
        data-ad-client="ca-pub-7519327570664715"
        data-ad-slot="5639829049"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
+       data-ad-format="horizontal"
   <script>
        (adsbygoogle = window.adsbygoogle || []).push({});
   </script>
 </div>
+
+<script>
+// Collapse an ad slot completely when AdSense serves no ad (unfilled),
+// so it never leaves a big blank gap. Show it again if an ad fills later.
+(function(){
+  function sync(){
+    document.querySelectorAll('.adsense-banner').forEach(function(box){
+      var ins = box.querySelector('ins.adsbygoogle');
+      if(!ins) return;
+      var st = ins.getAttribute('data-ad-status');
+      box.style.display = (st === 'unfilled') ? 'none' : '';
+    });
+  }
+  if(window.MutationObserver){
+    document.querySelectorAll('ins.adsbygoogle').forEach(function(ins){
+      new MutationObserver(sync).observe(ins, {attributes:true, attributeFilter:['data-ad-status','style']});
+    });
+  }
+  sync();
+  setTimeout(sync, 3000);
+  setTimeout(sync, 8000);
+})();
+</script>
 
 </body>
 </html>
