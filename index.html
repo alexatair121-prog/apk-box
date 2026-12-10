@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <title>APK Box</title>
+<!-- Google AdSense: site verification + ad loader (Publisher ca-pub-7519327570664715) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7519327570664715" crossorigin="anonymous"></script>
+<style>.adsense-banner{margin:10px auto 0;max-width:1100px;padding:0 14px;min-height:60px;text-align:center}</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b4bff'/%3E%3Cpath d='M32 12l4.6 15.4L52 32l-15.4 4.6L32 52l-4.6-15.4L12 32l15.4-4.6z' fill='white'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
@@ -500,6 +503,19 @@ html[data-theme="dark"] .warn-pill{color:#ffc861}
   </div>
 </header>
 
+<!-- APK Box Store Banner (Google AdSense Display ad) -->
+<div class="adsense-banner">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-7519327570664715"
+       data-ad-slot="5639829049"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
+
 <div class="shell">
   <nav class="rail" id="rail" aria-label="Sections"></nav>
   <main id="view"></main>
@@ -653,6 +669,10 @@ function supabaseGet(path){
     });
   });
 }
+/* Known Android package names, for ?app= deep links by package. The
+   Supabase apps table has no package column, so the package for an app
+   whose share link uses it is listed here, keyed by its name slug. */
+var KNOWN_PACKAGES = { 'instant-follower': 'com.dailyapplab.instantfollower' };
 function mapSupabaseCatalog(catRows, appRows){
   var catById = {};
   var categories = (catRows || []).map(function(c){
@@ -669,6 +689,7 @@ function mapSupabaseCatalog(catRows, appRows){
     return {
       id: String(r.id),
       name: r.name,
+      package: KNOWN_PACKAGES[slugify(r.name)] || '',
       developer: r.developer,
       category: catName,
       is_game: (catName || '').toLowerCase() === 'games',
@@ -1010,6 +1031,7 @@ function normalizeCatalog(raw){
     return {
       id: id,
       name: String(a.name || 'Untitled'),
+      package: String(a.package || ''),
       developer: String(a.developer || out.store.name || ''),
       icon: a.icon || a.icon_url || '',
       category: String(a.category || 'Apps'),
@@ -1127,6 +1149,36 @@ async function fetchCatalogText(url){
   }
 }
 
+/* ---------- share deep-link (?app=) ---------- */
+/* A shared link like ?app=instant-follower (or ?app=<package> or
+   ?app=<id>) opens that app's detail page and its download sheet once
+   the apps are loaded. No match (or no ?app=) = normal homepage.
+   Runs once only. */
+var deepLinkDone = false;
+function resolveDeepLinkApp(value){
+  var q = String(value || '').trim().toLowerCase();
+  if(!q) return null;
+  var apps = published();
+  var i, a;
+  for(i = 0; i < apps.length; i++){ a = apps[i]; if(a.package && String(a.package).toLowerCase() === q) return a; }
+  for(i = 0; i < apps.length; i++){ a = apps[i]; if(slugify(a.name) === q) return a; }
+  for(i = 0; i < apps.length; i++){ a = apps[i]; if(String(a.id).toLowerCase() === q) return a; }
+  return null;
+}
+function maybeOpenDeepLink(){
+  if(deepLinkDone) return;
+  var q = null;
+  try{ q = new URLSearchParams(location.search).get('app'); }catch(e){ q = null; }
+  if(!q) return;
+  var a = resolveDeepLinkApp(q);
+  if(!a) return;
+  deepLinkDone = true;
+  var sp = document.getElementById('splash');
+  if(sp){ sp.classList.add('gone'); sp.style.display = 'none'; }
+  go('#/app/' + encodeURIComponent(a.id));
+  openDownloadSheet(a);
+}
+
 async function loadCatalog(opts){
   state.loading = true; state.error = null;
   render();
@@ -1137,12 +1189,14 @@ async function loadCatalog(opts){
     setCatalog(cached.catalog, false);
     state.loading = false;
     render();
+    maybeOpenDeepLink();
     return;
   }
   // 2) apps built into the app — instant paint while live data loads
   setCatalog(starterCatalog(), true);
   state.loading = false;
   render();
+  maybeOpenDeepLink();
   // 3) Supabase live catalog — replaces the built-in list when online.
   //    Offline or any error: keep the built-in catalog silently.
   try{
@@ -1151,6 +1205,7 @@ async function loadCatalog(opts){
       setLiveCatalog(live);
       state.error = null;
       render();
+      maybeOpenDeepLink();
     }
   }catch(e){ /* stay on the built-in catalog */ }
 }
