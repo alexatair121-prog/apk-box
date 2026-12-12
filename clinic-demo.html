@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Seva Clinic — Smart Clinic System (Demo)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0f1e;--card:#131a30;--card2:#1a2340;--line:#263157;
+  --text:#f2f5ff;--muted:#9aa7cc;--accent:#22c55e;--accent2:#06b6d4;
+  --warn:#f59e0b;--danger:#ef4444;--radius:18px;
+}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:96px}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#052e22,#0a3d2e 45%,#083344);padding:26px 16px 20px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.35),transparent 70%)}
+.head-in{max-width:480px;margin:0 auto;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(34,197,94,.4)}
+h1{font-size:24px;letter-spacing:.2px}
+.sub{color:#b7f4d2;font-size:13px;margin-top:2px}
+.demo-pill{display:inline-block;margin-top:12px;background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.5);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;text-align:center}
+.stat b{font-size:19px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+section.page{display:none;padding-top:18px;animation:fade .35s ease}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:19px;margin-bottom:4px}
+.lead{color:var(--muted);font-size:13.5px;margin-bottom:14px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card h3{font-size:15.5px;margin-bottom:10px}
+label{font-size:12.5px;color:var(--muted);display:block;margin:12px 0 6px;font-weight:600}
+input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 4px;text-align:center;font-size:13.5px;cursor:pointer;transition:.15s}
+.slot.sel{background:linear-gradient(135deg,var(--accent),#16a34a);border-color:transparent;font-weight:700;color:#fff}
+.btn{display:block;width:100%;border:none;cursor:pointer;border-radius:14px;padding:15px;font-size:15.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#15803d);margin-top:16px;box-shadow:0 8px 20px rgba(34,197,94,.3);transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn.blue{background:linear-gradient(135deg,var(--accent2),#0369a1);box-shadow:0 8px 20px rgba(6,182,212,.3)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.small{padding:10px;font-size:13.5px;margin-top:10px}
+.wa{background:#0b2e23;border:1px solid #14532d;border-radius:16px;padding:14px;position:relative}
+.wa::before{content:"WhatsApp par aisa message jayega";display:block;font-size:11px;color:#4ade80;font-weight:700;letter-spacing:.4px;margin-bottom:8px}
+.wa .bubble{background:#14532d;border-radius:12px 12px 12px 2px;padding:12px 14px;font-size:14px;line-height:1.55;white-space:pre-line}
+.wa .tick{text-align:right;font-size:11px;color:#86efac;margin-top:6px}
+.token-big{text-align:center;padding:8px 0 2px}
+.token-big .num{font-size:64px;font-weight:800;background:linear-gradient(135deg,#4ade80,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+.token-big .lbl{color:var(--muted);font-size:13px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:14px 0}
+.vs .box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+.vs .box b{font-size:30px;display:block}
+.vs .box span{font-size:11.5px;color:var(--muted)}
+.bar{height:12px;background:var(--card2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .6s ease}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#334155,#1e293b);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.row .grow{flex:1;min-width:0}
+.row .name{font-weight:600;font-size:14.5px}
+.row .meta{color:var(--muted);font-size:12.5px;margin-top:1px}
+.badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+.badge.high{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
+.badge.wait{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.45)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--muted);text-align:left;font-size:11.5px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.switch{position:relative;width:52px;height:30px;flex-shrink:0;cursor:pointer}
+.switch input{display:none}
+.switch i{position:absolute;inset:0;background:#334155;border-radius:999px;transition:.2s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked + i{background:var(--accent)}
+.switch input:checked + i::after{transform:translateX(22px)}
+.del{background:none;border:none;color:#f87171;font-size:18px;cursor:pointer;padding:4px}
+.timing{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.timing:last-child{border-bottom:none}
+.timing span{color:var(--muted)}
+.open-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.cta{background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:var(--radius);padding:20px;text-align:center;margin:22px 0 6px}
+.cta h3{font-size:17px;margin-bottom:6px}
+.cta p{color:#c7d2fe;font-size:13.5px;line-height:1.55}
+.cta a{display:inline-block;margin-top:14px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;font-size:14.5px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,15,30,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:50}
+.nav-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav-btn{background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:600;cursor:pointer;padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav-btn .ic{font-size:21px;line-height:1}
+.nav-btn.active{color:#4ade80;background:rgba(34,197,94,.1)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#14532d;color:#dcfce7;border:1px solid #22c55e;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-ic">🏥</div>
+      <div>
+        <h1>Seva Clinic</h1>
+        <div class="sub">Dr. Sahab • Subah 10 – Dopahar 2 • Sham 5 – Raat 9</div>
+      </div>
+    </div>
+    <span class="demo-pill">⭐ DEMO SYSTEM — Sample data hai</span>
+    <div class="stats">
+      <div class="stat"><b id="stToday">0</b><span>Aaj ke patient</span></div>
+      <div class="stat"><b id="stRunning">9</b><span>Abhi chal raha token</span></div>
+      <div class="stat"><b id="stWait">0</b><span>Line me bache</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 01 APPOINTMENT -->
+<section class="page active" id="page-book">
+  <h2>📅 Online Appointment</h2>
+  <p class="lead">Ghar baithe number lagao. Subah 5 baje line me lagne ki zaroorat nahi — token seedha phone par milega.</p>
+  <div class="card">
+    <h3>Apna number lagao</h3>
+    <label>Patient ka naam</label>
+    <input id="bkName" placeholder="Jaise: Ramesh Kumar" autocomplete="name">
+    <label>Mobile number (WhatsApp wala)</label>
+    <input id="bkPhone" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10">
+    <label>Bimari / wajah</label>
+    <select id="bkReason">
+      <option>Bukhar / sardi-jukam</option>
+      <option>Pet dard</option>
+      <option>BP / Sugar check</option>
+      <option>Chot / dard</option>
+      <option>Report dikhana hai</option>
+      <option>Dusri wajah</option>
+    </select>
+    <label>Tareekh</label>
+    <input type="date" id="bkDate">
+    <label>Samay chuno</label>
+    <div class="slots" id="bkSlots"></div>
+    <button class="btn" onclick="bookAppointment()">✅ Token Number Lagao</button>
+  </div>
+  <div id="bookResult"></div>
+  <div class="card">
+    <h3>🧾 Aaj ki appointment list</h3>
+    <div id="apptList"></div>
+  </div>
+</section>
+
+<!-- 02 TOKEN -->
+<section class="page" id="page-token">
+  <h2>🎟️ Token Number</h2>
+  <p class="lead">Apna token phone par dekho. Clinic tabhi aao jab tumhara number paas aaye — waiting room me ghanto baithna khatam.</p>
+  <div class="card">
+    <div class="token-big">
+      <div class="lbl">TUMHARA TOKEN</div>
+      <div class="num" id="myTokenNum">12</div>
+      <div class="lbl" id="myTokenMeta">Ramesh Kumar • 11:00 AM</div>
+    </div>
+    <div class="vs">
+      <div class="box"><b id="runningNum">9</b><span>Abhi chal raha hai</span></div>
+      <div style="font-size:20px">➡️</div>
+      <div class="box"><b id="aheadNum">3</b><span>Tumse pehle bache</span></div>
+    </div>
+    <div class="bar"><i id="queueBar" style="width:60%"></i></div>
+    <p class="note" id="queueNote">Lagbhag 20 minute me tumhara number aayega. Ghar se nikalne ka sahi time hum bata denge.</p>
+    <button class="btn blue" onclick="nextPatient()">▶️ Demo: Agla Patient Bulaya (Doctor side)</button>
+    <button class="btn ghost small" onclick="resetQueue()">🔄 Demo reset karo</button>
+  </div>
+  <div class="card">
+    <h3>👥 Line me kaun-kaun hai</h3>
+    <div id="queueList"></div>
+  </div>
+</section>
+
+<!-- 03 REPORT -->
+<section class="page" id="page-report">
+  <h2>🧪 Report Phone Par</h2>
+  <p class="lead">Test ki report seedha phone par. Report kho gayi ya ghar bhool gaye — koi tension nahi, yahi se dikha do.</p>
+  <div class="card">
+    <div class="row" style="border:none;padding:0 0 6px">
+      <div class="avatar">🧑</div>
+      <div class="grow">
+        <div class="name">Ramesh Kumar, 42 saal</div>
+        <div class="meta">Blood Test Report • Sample report (demo)</div>
+      </div>
+      <span class="badge ok">Taiyaar hai</span>
+    </div>
+    <table>
+      <tr><th>Test</th><th>Result</th><th>Normal range</th><th></th></tr>
+      <tr><td>Hemoglobin</td><td><b>13.8</b> g/dL</td><td>13 – 17</td><td><span class="badge ok">Normal</span></td></tr>
+      <tr><td>Sugar (Fasting)</td><td><b>142</b> mg/dL</td><td>70 – 100</td><td><span class="badge high">High</span></td></tr>
+      <tr><td>BP</td><td><b>128/82</b></td><td>120/80 ke aas-paas</td><td><span class="badge ok">Normal</span></td></tr>
+      <tr><td>WBC</td><td><b>7,400</b> /µL</td><td>4,000 – 11,000</td><td><span class="badge ok">Normal</span></td></tr>
+      <tr><td>Platelets</td><td><b>2.4</b> lakh</td><td>1.5 – 4.5 lakh</td><td><span class="badge ok">Normal</span></td></tr>
+      <tr><td>Cholesterol</td><td><b>218</b> mg/dL</td><td>200 se kam</td><td><span class="badge high">High</span></td></tr>
+    </table>
+    <p class="note" style="text-align:left">⚠️ Sugar aur Cholesterol thoda high hai. Doctor sahab ne 1 mahine baad dobara test bola hai. Ye sirf demo report hai — asli report doctor hi samjhayega.</p>
+    <button class="btn blue" onclick="shareReport()">📲 Report WhatsApp par bhejo (Demo)</button>
+    <div id="reportWa" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <h3>🗂️ Purani reports</h3>
+    <div class="row"><div class="avatar">🩸</div><div class="grow"><div class="name">Blood Test — Full</div><div class="meta">Pichhle mahine • Seva Lab</div></div><span class="badge ok">Dekhi ja sakti hai</span></div>
+    <div class="row"><div class="avatar">🩻</div><div class="grow"><div class="name">X-Ray Chest</div><div class="meta">2 mahine pehle</div></div><span class="badge ok">Dekhi ja sakti hai</span></div>
+    <div class="row"><div class="avatar">💓</div><div class="grow"><div class="name">ECG Report</div><div class="meta">3 mahine pehle</div></div><span class="badge ok">Dekhi ja sakti hai</span></div>
+  </div>
+</section>
+
+<!-- 04 DAWAI -->
+<section class="page" id="page-dawai">
+  <h2>💊 Dawai Reminder</h2>
+  <p class="lead">Dawai ka time hote hi WhatsApp par reminder. Dose kabhi miss nahi hogi — budhe maa-baap ke liye sabse kaam ka.</p>
+  <div class="card">
+    <h3>Meri dawaiyaan</h3>
+    <div id="medList"></div>
+  </div>
+  <div class="card">
+    <h3>➕ Nayi dawai jodo</h3>
+    <label>Dawai ka naam</label>
+    <input id="medName" placeholder="Jaise: BP ki goli">
+    <label>Samay</label>
+    <input type="time" id="medTime" value="08:00">
+    <label>Kaise leni hai</label>
+    <select id="medHow">
+      <option>Khane ke baad</option>
+      <option>Khane se pehle</option>
+      <option>Khali pet</option>
+      <option>Sone se pehle</option>
+    </select>
+    <button class="btn" onclick="addMedicine()">💊 Reminder Lagao</button>
+  </div>
+  <div id="medWa"></div>
+</section>
+
+<!-- 05 DOCTOR TIMING -->
+<section class="page" id="page-doctor">
+  <h2>🕙 Doctor Ki Timing</h2>
+  <p class="lead">Doctor kab baithte hain, kab chhutti hai — sab phone par. Chhutti ho to sab patients ko pehle hi message chala jata hai, bekaar ka chakkar nahi lagta.</p>
+  <div class="card">
+    <div class="row" style="border:none;padding:0 0 8px">
+      <div class="avatar">👨‍⚕️</div>
+      <div class="grow">
+        <div class="name">Dr. Sahab (MBBS)</div>
+        <div class="meta"><span class="open-dot"></span><span id="doctorStatus">Abhi clinic khula hai</span></div>
+      </div>
+      <span class="badge ok" id="doctorBadge">Khula hai</span>
+    </div>
+    <div class="timing"><span>Subah ki OPD</span><b>10:00 AM – 2:00 PM</b></div>
+    <div class="timing"><span>Sham ki OPD</span><b>5:00 PM – 9:00 PM</b></div>
+    <div class="timing"><span>Ravivaar (Sunday)</span><b>Subah 10 – 12 baje</b></div>
+    <div class="timing"><span>Fees</span><b>₹200</b></div>
+  </div>
+  <div class="card">
+    <h3>🏖️ Doctor ki chhutti (Demo switch)</h3>
+    <div class="row" style="border:none">
+      <div class="grow">
+        <div class="name">Kal doctor chhutti par hain</div>
+        <div class="meta">ON karte hi sab patients ko message jayega</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="leaveToggle" onchange="toggleLeave()"><i></i></label>
+    </div>
+    <div id="leaveWa" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h3>📍 Clinic ka pata</h3>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6">Seva Clinic, Main Bazaar Road<br>Subah 10 baje se raat 9 baje tak<br>📞 Appointment ke liye upar wala form bharo</p>
+  </div>
+</section>
+
+<div class="cta">
+  <h3>🏥 Apne clinic ke liye aisa system chahiye?</h3>
+  <p>Ye ek <b>demo</b> hai. Aisa hi system tumhare clinic ke naam se ban jayega — online appointment, token, report, dawai reminder, sab kuch patient ke phone par.</p>
+  <a href="https://www.instagram.com/daily_applab/" target="_blank" rel="noopener">📩 DailyAppLab ko DM karo</a>
+  <p style="margin-top:12px;font-size:12px">Instagram par comment karo: <b>CLINIC</b></p>
+</div>
+<p class="note">Demo system by DailyAppLab • Sample data hai, asli patient ki jaankari nahi hai</p>
+
+</div>
+
+<nav>
+  <div class="nav-in">
+    <button class="nav-btn active" data-page="book" onclick="showPage('book',this)"><span class="ic">📅</span>Appointment</button>
+    <button class="nav-btn" data-page="token" onclick="showPage('token',this)"><span class="ic">🎟️</span>Token</button>
+    <button class="nav-btn" data-page="report" onclick="showPage('report',this)"><span class="ic">🧪</span>Report</button>
+    <button class="nav-btn" data-page="dawai" onclick="showPage('dawai',this)"><span class="ic">💊</span>Dawai</button>
+    <button class="nav-btn" data-page="doctor" onclick="showPage('doctor',this)"><span class="ic">🕙</span>Doctor</button>
+  </div>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+var KEY = "sevaClinicDemoV1";
+var SLOTS = ["10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM","5:00 PM","5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM"];
+var selSlot = "11:00 AM";
+
+function seed(){
+  return {
+    nextToken: 13,
+    running: 9,
+    myToken: 12,
+    myName: "Ramesh Kumar",
+    mySlot: "11:00 AM",
+    appointments: [
+      {token:9,  name:"Sita Devi",    slot:"10:30 AM", reason:"BP / Sugar check", status:"chal raha hai"},
+      {token:10, name:"Mohan Lal",    slot:"10:45 AM", reason:"Bukhar / sardi-jukam", status:"line me"},
+      {token:11, name:"Priya Sharma", slot:"11:00 AM", reason:"Report dikhana hai", status:"line me"},
+      {token:12, name:"Ramesh Kumar", slot:"11:00 AM", reason:"Pet dard", status:"line me"}
+    ],
+    medicines: [
+      {name:"BP ki goli", time:"08:00", how:"Khali pet", on:true},
+      {name:"Sugar ki goli", time:"13:00", how:"Khane ke baad", on:true},
+      {name:"Vitamin D", time:"21:00", how:"Sone se pehle", on:false}
+    ],
+    leave: false
+  };
+}
+var S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch(e){ S = seed(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtTime(t){
+  if(!t) return "";
+  var p = t.split(":"), h = parseInt(p[0],10), m = p[1];
+  var ap = h >= 12 ? "PM" : "AM"; h = h % 12; if(h === 0) h = 12;
+  return h + ":" + m + " " + ap;
+}
+function waCard(text){
+  return '<div class="wa"><div class="bubble">' + esc(text) + '</div><div class="tick">✓✓ Bhej diya gaya (demo)</div></div>';
+}
+
+function showPage(id, btn){
+  var pages = document.querySelectorAll("section.page");
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove("active");
+  document.getElementById("page-" + id).classList.add("active");
+  var btns = document.querySelectorAll(".nav-btn");
+  for(var j=0;j<btns.length;j++) btns[j].classList.remove("active");
+  if(btn) btn.classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- Slots ---------- */
+function renderSlots(){
+  var box = document.getElementById("bkSlots"), html = "";
+  for(var i=0;i<SLOTS.length;i++){
+    html += '<div class="slot' + (SLOTS[i]===selSlot ? " sel" : "") + '" onclick="pickSlot(\'' + SLOTS[i] + '\')">' + SLOTS[i] + '</div>';
+  }
+  box.innerHTML = html;
+}
+function pickSlot(s){ selSlot = s; renderSlots(); }
+
+/* ---------- Appointment ---------- */
+function bookAppointment(){
+  var name = document.getElementById("bkName").value.trim();
+  var phone = document.getElementById("bkPhone").value.trim();
+  var reason = document.getElementById("bkReason").value;
+  var date = document.getElementById("bkDate").value;
+  if(name.length < 3){ toast("⚠️ Pehle patient ka naam likho"); return; }
+  if(!/^[6-9]\d{9}$/.test(phone)){ toast("⚠️ Sahi 10 digit mobile number likho"); return; }
+  var token = S.nextToken++;
+  S.appointments.push({token:token, name:name, slot:selSlot, reason:reason, status:"line me"});
+  S.myToken = token; S.myName = name; S.mySlot = selSlot;
+  save(); renderAll();
+  var dateTxt = date ? new Date(date + "T00:00:00").toLocaleDateString("hi-IN",{day:"numeric",month:"long"}) : "Aaj";
+  var msg = "Namaste " + name + " ji 🙏\nSeva Clinic me aapka number lag gaya hai.\n\n🎟️ Token Number: " + token + "\n📅 Tareekh: " + dateTxt + "\n🕙 Samay: " + selSlot + "\n\nLine me subah 5 baje lagne ki zaroorat nahi. Apna number yahi phone par dekhte raho, number paas aane par hum message kar denge.";
+  document.getElementById("bookResult").innerHTML =
+    '<div class="card"><h3>🎉 Number lag gaya!</h3>' +
+    '<div class="token-big"><div class="lbl">TUMHARA TOKEN NUMBER</div><div class="num">' + token + '</div>' +
+    '<div class="lbl">' + esc(name) + ' • ' + dateTxt + ' • ' + selSlot + '</div></div>' +
+    waCard(msg) +
+    '<button class="btn blue" onclick="showPage(\'token\',document.querySelector(\'[data-page=token]\'))">🎟️ Mera Token Live Dekho</button></div>';
+  toast("✅ Token " + token + " lag gaya!");
+  document.getElementById("bookResult").scrollIntoView({behavior:"smooth"});
+}
+function renderAppointments(){
+  var html = "";
+  var list = S.appointments.slice().sort(function(a,b){ return a.token - b.token; });
+  for(var i=0;i<list.length;i++){
+    var a = list[i];
+    var badge = a.token === S.running ? '<span class="badge ok">Andar hai</span>'
+      : a.token < S.running ? '<span class="badge ok">Ho gaya</span>'
+      : '<span class="badge wait">Line me</span>';
+    html += '<div class="row"><div class="avatar">🎟️</div><div class="grow"><div class="name">Token ' + a.token + ' — ' + esc(a.name) + '</div><div class="meta">' + a.slot + ' • ' + esc(a.reason) + '</div></div>' + badge + '</div>';
+  }
+  document.getElementById("apptList").innerHTML = html || '<p class="note">Abhi koi appointment nahi hai</p>';
+}
+
+/* ---------- Token queue ---------- */
+function renderQueue(){
+  document.getElementById("myTokenNum").textContent = S.myToken;
+  document.getElementById("myTokenMeta").textContent = S.myName + " • " + S.mySlot;
+  document.getElementById("runningNum").textContent = S.running;
+  var ahead = Math.max(0, S.myToken - S.running);
+  document.getElementById("aheadNum").textContent = ahead;
+  var total = Math.max(1, S.myToken - 8);
+  var done = Math.min(total, Math.max(0, S.running - 8));
+  document.getElementById("queueBar").style.width = Math.round(done/total*100) + "%";
+  var note = document.getElementById("queueNote");
+  if(S.running >= S.myToken){
+    note.textContent = "🔔 Tumhara number aa gaya hai! Doctor sahab ke cabin me jao.";
+  } else if(ahead <= 2){
+    note.textContent = "⏰ Bas " + ahead + " patient aur. Ab clinic ke liye nikal jao!";
+  } else {
+    note.textContent = "Lagbhag " + (ahead*7) + " minute me tumhara number aayega. Ghar se nikalne ka sahi time hum bata denge.";
+  }
+  var html = "";
+  var list = S.appointments.slice().sort(function(a,b){ return a.token - b.token; });
+  for(var i=0;i<list.length;i++){
+    var a = list[i];
+    if(a.token < S.running) continue;
+    var badge = a.token === S.running ? '<span class="badge ok">Andar hai</span>'
+      : a.token === S.myToken ? '<span class="badge wait">Tum ho</span>'
+      : '<span class="badge wait">Line me</span>';
+    html += '<div class="row"><div class="avatar">' + (a.token===S.myToken ? "⭐" : "🧑") + '</div><div class="grow"><div class="name">Token ' + a.token + ' — ' + esc(a.name) + '</div><div class="meta">' + a.slot + '</div></div>' + badge + '</div>';
+  }
+  document.getElementById("queueList").innerHTML = html || '<p class="note">Line khatam ho gayi hai</p>';
+  document.getElementById("stToday").textContent = S.appointments.length;
+  document.getElementById("stRunning").textContent = S.running;
+  document.getElementById("stWait").textContent = list.filter(function(a){ return a.token > S.running; }).length;
+}
+function nextPatient(){
+  var maxToken = S.appointments.reduce(function(m,a){ return Math.max(m,a.token); }, S.running);
+  if(S.running >= maxToken){ toast("Line khatam! Sab patient ho gaye ✅"); return; }
+  S.running++; save(); renderAll();
+  if(S.running === S.myToken) toast("🔔 Tumhara number aa gaya!");
+  else if(S.myToken - S.running === 2) toast("⏰ Bas 2 patient aur — nikal jao!");
+  else toast("Token " + S.running + " andar gaya");
+}
+function resetQueue(){
+  S = seed(); save(); renderAll();
+  document.getElementById("bookResult").innerHTML = "";
+  toast("🔄 Demo reset ho gaya");
+}
+
+/* ---------- Report ---------- */
+function shareReport(){
+  var msg = "Namaste Ramesh ji 🙏\nAapki Blood Test report taiyaar hai.\n\n🧪 Hemoglobin: 13.8 (Normal)\n🧪 Sugar: 142 (Thoda High)\n🧪 Cholesterol: 218 (Thoda High)\n\nPoori report phone par dekh sakte ho. Doctor sahab se milne aao to report phone me hi dikha dena, kagaz lane ki zaroorat nahi.";
+  document.getElementById("reportWa").innerHTML = waCard(msg);
+  toast("📲 Report bhej di gayi (demo)");
+}
+
+/* ---------- Dawai ---------- */
+function renderMedicines(){
+  var html = "";
+  for(var i=0;i<S.medicines.length;i++){
+    var m = S.medicines[i];
+    html += '<div class="row"><div class="avatar">💊</div><div class="grow"><div class="name">' + esc(m.name) + '</div><div class="meta">🕙 ' + fmtTime(m.time) + ' • ' + esc(m.how) + '</div></div>' +
+      '<label class="switch"><input type="checkbox" ' + (m.on ? "checked" : "") + ' onchange="toggleMed(' + i + ')"><i></i></label>' +
+      '<button class="del" onclick="delMed(' + i + ')" title="Hatao">🗑️</button></div>';
+  }
+  document.getElementById("medList").innerHTML = html || '<p class="note">Abhi koi dawai nahi jodi hai</p>';
+}
+function addMedicine(){
+  var name = document.getElementById("medName").value.trim();
+  var time = document.getElementById("medTime").value;
+  var how = document.getElementById("medHow").value;
+  if(name.length < 2){ toast("⚠️ Dawai ka naam likho"); return; }
+  if(!time){ toast("⚠️ Samay chuno"); return; }
+  S.medicines.push({name:name, time:time, how:how, on:true});
+  save(); renderMedicines();
+  document.getElementById("medName").value = "";
+  var msg = "💊 Dawai ka time ho gaya!\n\n" + name + " — " + how.toLowerCase() + " leni hai.\nSeva Clinic ki taraf se yaad dilaya gaya hai. Sehat ka dhyaan rakho 🙏";
+  document.getElementById("medWa").innerHTML = '<div class="card"><h3>📲 ' + fmtTime(time) + ' par aisa reminder jayega</h3>' + waCard(msg) + '</div>';
+  toast("✅ Reminder lag gaya — " + fmtTime(time));
+}
+function toggleMed(i){
+  S.medicines[i].on = !S.medicines[i].on; save();
+  toast(S.medicines[i].on ? "🔔 Reminder ON" : "🔕 Reminder band");
+}
+function delMed(i){
+  var name = S.medicines[i].name;
+  S.medicines.splice(i,1); save(); renderMedicines();
+  toast("🗑️ " + name + " hata di");
+}
+
+/* ---------- Doctor leave ---------- */
+function toggleLeave(){
+  S.leave = document.getElementById("leaveToggle").checked;
+  save(); renderLeave();
+}
+function renderLeave(){
+  document.getElementById("leaveToggle").checked = !!S.leave;
+  var status = document.getElementById("doctorStatus");
+  var badge = document.getElementById("doctorBadge");
+  if(S.leave){
+    status.textContent = "Kal doctor chhutti par hain";
+    badge.textContent = "Kal band"; badge.className = "badge high";
+    var msg = "Namaste 🙏\nSeva Clinic se suchna hai — kal Doctor sahab chhutti par rahenge, isliye kal OPD band rahegi.\n\nAapka token parso ke liye apne aap aage badha diya gaya hai, dobara number lagane ki zaroorat nahi.\n\nTakleef ke liye maafi 🙏";
+    document.getElementById("leaveWa").innerHTML = waCard(msg);
+    toast("📲 Sab patients ko chhutti ka message gaya (demo)");
+  } else {
+    status.textContent = "Abhi clinic khula hai";
+    badge.textContent = "Khula hai"; badge.className = "badge ok";
+    document.getElementById("leaveWa").innerHTML = "";
+  }
+}
+
+function renderAll(){
+  renderSlots(); renderAppointments(); renderQueue(); renderMedicines();
+}
+(function init(){
+  var d = new Date();
+  var iso = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  var dateInput = document.getElementById("bkDate");
+  dateInput.value = iso; dateInput.min = iso;
+  renderAll(); renderLeave();
+})();
+</script>
+</body>
+</html>
