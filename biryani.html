@@ -197,6 +197,22 @@ footer{padding:44px 0 150px;border-top:1px solid var(--line);color:var(--muted);
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
 }
+
+/* ---------- real photos ---------- */
+.hero-photo{position:relative;border-radius:34px;overflow:hidden;border:1px solid rgba(247,234,210,.22);
+  box-shadow:0 40px 90px rgba(0,0,0,.6);aspect-ratio:4/5;animation:floaty 7s ease-in-out infinite}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,6,3,.05) 40%,rgba(10,6,3,.72)),radial-gradient(420px 260px at 80% 8%,rgba(255,106,26,.28),transparent 65%)}
+.hero-photo .cap{position:absolute;left:20px;bottom:18px;z-index:2;font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--cream)}
+.hero-photo .cap small{display:block;font-family:var(--sans);font-style:normal;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);margin-top:4px}
+.card .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .art img{transform:scale(1.07)}
+.card .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,6,3,.55))}
+.menu-row{grid-template-columns:76px 64px 1fr auto auto}
+.menu-thumb{width:76px;height:64px;border-radius:16px;object-fit:cover;border:1px solid var(--line)}
+@media(max-width:640px){.menu-row{grid-template-columns:56px 1fr auto}.menu-row .no{display:none}.menu-thumb{width:56px;height:52px}}
+.manifesto{background:linear-gradient(rgba(10,6,3,.86),rgba(10,6,3,.92)),url("https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1600&q=80&auto=format&fit=crop") center/cover}
 </style>
 </head>
 <body>
@@ -234,57 +250,7 @@ footer{padding:44px 0 150px;border-top:1px solid var(--line);color:var(--muted);
 
     <div class="handi-stage reveal d2">
       <div class="badge"><b>Today&rsquo;s Handi</b><span>Chicken Dum &middot; &#8377;349</span></div>
-      <svg class="handi" viewBox="0 0 560 520" role="img" aria-label="A steaming handi of biryani">
-        <defs>
-          <radialGradient id="riceG" cx="50%" cy="38%" r="65%">
-            <stop offset="0%" stop-color="#ffe9b8"/><stop offset="45%" stop-color="#f6c453"/>
-            <stop offset="78%" stop-color="#e07b1f"/><stop offset="100%" stop-color="#a64a0d"/>
-          </radialGradient>
-          <linearGradient id="potG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5a3418"/><stop offset="35%" stop-color="#2e1a0c"/>
-            <stop offset="100%" stop-color="#140a04"/>
-          </linearGradient>
-          <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#8a5a24"/><stop offset="50%" stop-color="#f0b45a"/><stop offset="100%" stop-color="#7a4c1c"/>
-          </linearGradient>
-        </defs>
-        <g class="steam">
-          <path d="M205 128c-16-26 16-34 2-62"/><path d="M280 118c-18-30 18-38 2-70"/><path d="M355 128c-16-26 16-34 2-62"/>
-        </g>
-        <ellipse cx="280" cy="486" rx="205" ry="24" fill="#000" opacity=".55"/>
-        <path d="M96 252h368c0 118-76 216-184 216S96 370 96 252z" fill="url(#potG)"/>
-        <path d="M96 252h368c0 20-6 40-16 58H112c-10-18-16-38-16-58z" fill="#f6a21c" opacity=".14"/>
-        <path d="M70 238c-26 4-38 22-30 40 7 16 30 20 52 12" fill="none" stroke="#7a4c1c" stroke-width="15" stroke-linecap="round"/>
-        <path d="M490 238c26 4 38 22 30 40-7 16-30 20-52 12" fill="none" stroke="#7a4c1c" stroke-width="15" stroke-linecap="round"/>
-        <ellipse cx="280" cy="246" rx="196" ry="46" fill="url(#rimG)"/>
-        <ellipse cx="280" cy="240" rx="182" ry="40" fill="#3a1f0a"/>
-        <path d="M112 238c26-52 92-84 168-84s142 32 168 84c-40 26-102 40-168 40s-128-14-168-40z" fill="url(#riceG)"/>
-        <g fill="#fff3d6" opacity=".9">
-          <ellipse cx="205" cy="205" rx="17" ry="5" transform="rotate(-18 205 205)"/>
-          <ellipse cx="262" cy="188" rx="19" ry="5" transform="rotate(12 262 188)"/>
-          <ellipse cx="330" cy="200" rx="17" ry="5" transform="rotate(-8 330 200)"/>
-          <ellipse cx="238" cy="226" rx="18" ry="5" transform="rotate(24 238 226)"/>
-          <ellipse cx="312" cy="230" rx="18" ry="5" transform="rotate(-26 312 230)"/>
-          <ellipse cx="372" cy="224" rx="15" ry="5" transform="rotate(16 372 224)"/>
-          <ellipse cx="176" cy="228" rx="15" ry="5" transform="rotate(8 176 228)"/>
-        </g>
-        <g>
-          <path d="M238 196c14-16 44-14 52 2 7 15-6 32-26 34-22 2-40-18-26-36z" fill="#b44a12"/>
-          <path d="M252 200c8-8 26-7 30 2" stroke="#e88a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M322 214c16-10 38 0 38 16 0 15-18 26-34 20-17-6-20-26-4-36z" fill="#9c3d0e"/>
-          <circle cx="205" cy="238" r="13" fill="#f2d492"/><circle cx="205" cy="238" r="6" fill="#e0aa4e"/>
-          <circle cx="368" cy="196" r="11" fill="#f2d492"/><circle cx="368" cy="196" r="5" fill="#e0aa4e"/>
-        </g>
-        <g fill="#7fc96b">
-          <ellipse cx="282" cy="214" rx="13" ry="6" transform="rotate(-24 282 214)"/>
-          <ellipse cx="218" cy="252" rx="12" ry="5" transform="rotate(18 218 252)"/>
-          <ellipse cx="348" cy="248" rx="12" ry="5" transform="rotate(-14 348 248)"/>
-          <ellipse cx="300" cy="176" rx="11" ry="5" transform="rotate(30 300 176)"/>
-        </g>
-        <g fill="#d63a1f"><circle cx="258" cy="246" r="5"/><circle cx="330" cy="182" r="5"/><circle cx="196" cy="216" r="4"/><circle cx="386" cy="232" r="4"/></g>
-        <path d="M150 330c40 26 82 38 130 38s90-12 130-38" stroke="#f6a21c" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
-        <text x="280" y="424" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="25" fill="#f0b45a">dum &amp; fire</text>
-      </svg>
+      <figure class="hero-photo"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1200&q=80&auto=format&fit=crop" alt="Chicken dum biryani handi" fetchpriority="high"><figcaption class="cap">Chicken Dum Biryani<small>Sealed &middot; Slow-cooked &middot; Steaming</small></figcaption></figure>
     </div>
   </div>
   <div class="scroll-hint">Scroll</div>
@@ -473,14 +439,14 @@ function plateArt(c1, c2, c3, kind){
 
 /* ---------- data ---------- */
 var DISHES = [
-  {n:"Chicken Dum Biryani", d:"Layered basmati, saffron, mint and crisp onions over overnight-marinated chicken. Raita and mirchi ka salan on the side.", p:349, tag:"Bestseller", art:["#e07b1f","#7a3c08","#b44a12","rice"], featured:true},
-  {n:"Butter Chicken Makhani", d:"Tandoor-roasted chicken folded into tomato, butter and cream. Best with garlic naan, obviously.", p:379, tag:"Chef's Pride", art:["#c94f16","#6e2405","#8a2f0a","rice"], featured:true},
-  {n:"Paneer Tikka Angara", d:"Charred cottage-cheese cubes, smoked yoghurt, capsicum and onion petals, mint chutney.", p:289, tag:"Veg", art:["#d98a2b","#6e3c05","#b45f10","rice"], featured:true},
-  {n:"Tandoori Chicken", d:"Half chicken, overnight marinade, blistered skin straight from the clay oven.", p:329, tag:"From the Fire"},
-  {n:"Lamb Seekh Kebab", d:"Hand-minced lamb, green chilli and garam masala, rolled on skewers and kissed by charcoal.", p:399, tag:"From the Fire"},
-  {n:"Dal Makhani", d:"Black dal simmered all day with butter and cream until it pours like silk.", p:249, tag:"Veg"},
-  {n:"Garlic Butter Naan", d:"Pillowy, blistered, brushed with garlic butter and coriander.", p:79, tag:"Veg"},
-  {n:"Mango Lassi", d:"Thick curd, Alphonso mango, a whisper of cardamom. The fire extinguisher.", p:129, tag:"Veg"}
+  {n:"Chicken Dum Biryani", img:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1000&q=80&auto=format&fit=crop", d:"Layered basmati, saffron, mint and crisp onions over overnight-marinated chicken. Raita and mirchi ka salan on the side.", p:349, tag:"Bestseller", art:["#e07b1f","#7a3c08","#b44a12","rice"], featured:true},
+  {n:"Butter Chicken Makhani", img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=1000&q=80&auto=format&fit=crop", d:"Tandoor-roasted chicken folded into tomato, butter and cream. Best with garlic naan, obviously.", p:379, tag:"Chef's Pride", art:["#c94f16","#6e2405","#8a2f0a","rice"], featured:true},
+  {n:"Paneer Tikka Angara", img:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1000&q=80&auto=format&fit=crop", d:"Charred cottage-cheese cubes, smoked yoghurt, capsicum and onion petals, mint chutney.", p:289, tag:"Veg", art:["#d98a2b","#6e3c05","#b45f10","rice"], featured:true},
+  {n:"Tandoori Chicken", img:"https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=800&q=80&auto=format&fit=crop", d:"Half chicken, overnight marinade, blistered skin straight from the clay oven.", p:329, tag:"From the Fire"},
+  {n:"Lamb Seekh Kebab", img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800&q=80&auto=format&fit=crop", d:"Hand-minced lamb, green chilli and garam masala, rolled on skewers and kissed by charcoal.", p:399, tag:"From the Fire"},
+  {n:"Dal Makhani", img:"https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=800&q=80&auto=format&fit=crop", d:"Black dal simmered all day with butter and cream until it pours like silk.", p:249, tag:"Veg"},
+  {n:"Garlic Butter Naan", img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80&auto=format&fit=crop", d:"Pillowy, blistered, brushed with garlic butter and coriander.", p:79, tag:"Veg"},
+  {n:"Mango Lassi", img:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=80&auto=format&fit=crop", d:"Thick curd, Alphonso mango, a whisper of cardamom. The fire extinguisher.", p:129, tag:"Veg"}
 ];
 var SPICES = [
   ["Black Cardamom","Deep, smoky warmth","#3a2a18"],["Clove","Sharp and sweet","#5a3418"],
@@ -500,7 +466,7 @@ DISHES.filter(function(d){ return d.featured; }).forEach(function(d, i){
   var idx = DISHES.indexOf(d);
   var el = document.createElement("article");
   el.className = "card reveal" + (i ? " d" + i : "");
-  el.innerHTML = '<div class="art">' + plateArt(d.art[0], d.art[1], d.art[2], d.art[3]) + '</div>'
+  el.innerHTML = '<div class="art">' + '<img src="' + d.img + '" alt="' + d.n + '" loading="lazy">' + '</div>'
     + '<div class="body"><span class="tag' + (d.tag === "Veg" ? " veg" : "") + '">' + d.tag + '</span>'
     + '<h3 style="margin-top:12px">' + d.n + '</h3><p>' + d.d + '</p>'
     + '<div class="row"><span class="price">' + money(d.p) + '</span>'
@@ -514,7 +480,8 @@ DISHES.forEach(function(d, i){
   row.className = "menu-row reveal";
   row.setAttribute("role", "button"); row.setAttribute("tabindex", "0");
   row.setAttribute("aria-label", "Add " + d.n + " to order");
-  row.innerHTML = '<span class="no">' + ("0" + (i + 1)).slice(-2) + '</span>'
+  row.innerHTML = '<img class="menu-thumb" src="' + d.img + '" alt="' + d.n + '" loading="lazy">'
+    + '<span class="no">' + ("0" + (i + 1)).slice(-2) + '</span>'
     + '<div><h3>' + d.n + '</h3><small>' + d.d + '</small></div>'
     + '<span class="tag' + (d.tag === "Veg" ? " veg" : "") + '">' + d.tag + '</span>'
     + '<span class="price">' + money(d.p) + '</span>';
